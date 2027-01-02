@@ -1,0 +1,24 @@
+# ARGUS Dual-Axis Benchmark & ECAC-5 Forensic Configuration (NeurIPS 2027 D&B Anonymous Artifact)
+protocol:
+  eps_a: 0.0001
+  delta_min: 0.0080
+  alpha_sig: 0.0500
+  B_boot: 2000
+  tau_num: 0.0015
+  tau_cherry: 0.0080
+  L_tok: 5
+  pilot_split_cap_s: 3.00
+  five_run_test_cap_s: 90.00
+  sealed_eval_runs: 5
+
+models:
+  synthesis_executor: "anthropic:claude-opus-5"
+  orthogonal_reviewer: "openai:gpt-6.2"
+  cold_auditor: "openai:gpt-6.1"
+  auditor_temperature: 0.00
+  cold_thread_enforced: true
+
+assurance:
+  strictness: "submission"
+  verdict_states: ["PASS", "WARN", "FAIL", "NOT_APPLICABLE", "BLOCKED", "ERROR"]
+  blocking_states: ["BLOCKED", "FAIL", "ERROR"]
